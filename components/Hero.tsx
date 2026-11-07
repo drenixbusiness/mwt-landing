@@ -4,8 +4,7 @@ import { SITE } from "@/lib/site";
 import { Blueprint } from "./Blueprint";
 import { PrimaryLink } from "./ui";
 
-const PHOTO =
-  "https://images.unsplash.com/photo-1631744591853-998c4308bbb0?fm=jpg&q=80&w=2000&auto=format&fit=crop";
+const PHOTO = "/hero-truck.jpg";
 
 export function Hero() {
   return (

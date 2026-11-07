@@ -33,7 +33,8 @@ npm start
 | `lib/offer.ts` | **Offer numbers** — dispatch %, weekly fixed costs, gross/RPM ranges. Replace the sample figures with real terms |
 | `app/privacy`, `app/terms` | Privacy Policy and Terms & Conditions |
 | `lib/site.ts` | Phone, address, USDOT — edit contact details here |
-| `public/logo.png` | Logo (placeholder — replace with your own, square PNG) |
+| `public/mwt-logo.svg` | Header logo |
+| `public/logo.png`, `app/favicon.ico` | Square mark: app icon, schema logo and browser tab icon |
 
 ## Shareable estimates
 

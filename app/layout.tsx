@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   applicationName: "MWT Transport",
   keywords: ["CDL-A jobs", "truck driver jobs", "owner-operator", "OTR", "Tennessee trucking", "MWT Transport"],
   alternates: { canonical: "/" },
-  icons: { icon: "/logo.png", apple: "/logo.png" },
+  icons: { apple: "/logo.png" },
   openGraph: {
     type: "website",
     siteName: "MWT Transport",

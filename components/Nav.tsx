@@ -38,7 +38,8 @@ export function Nav({ applyHref = "/#apply" }: { applyHref?: string }) {
       </a>
       <nav aria-label="Primary" className="wrap flex h-[var(--nav-h)] items-center gap-6">
         <a href="/#top" className="flex items-center" aria-label="MWT Transport LLC — back to top">
-          <span className="display whitespace-nowrap text-[22px] leading-none tracking-[0.02em] sm:text-[24px]">MWT Transport LLC</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static SVG needs no image optimization */}
+          <img src="/mwt-logo.svg" alt="" width={1130} height={370} className="h-[52px] w-auto" />
         </a>
 
         <ul className="ml-auto hidden items-center gap-1 min-[1080px]:flex">

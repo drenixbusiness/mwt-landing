@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 370" role="img" aria-label="MWT Transport">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c4257"/>
+      <stop offset="1" stop-color="#1d2d3d"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#416180"/>
+      <stop offset="1" stop-color="#5980a6"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(-16 -8)">
+    <path fill="url(#steel)" d="M33 137C60 75 125 25 190 15C215 12 240 20 258 30C185 35 90 80 33 137Z"/>
+    <path fill="url(#steel)" d="M22 247C10 185 45 125 105 95C170 62 250 50 308 52C325 65 345 85 355 103C255 95 150 120 85 165C50 190 30 215 22 247Z"/>
+    <path fill="url(#orange)" d="M407 160C330 145 235 160 150 200C105 222 70 262 58 300C65 325 85 342 110 354C100 320 125 290 170 255C235 205 320 170 407 160Z"/>
+    <path fill="url(#steel)" d="M373 198C378 255 335 315 270 338C235 350 200 352 172 348C215 342 255 325 288 298C270 296 250 296 235 297C290 280 345 245 373 198Z"/>
+  </g>
+
+  <path d="M420 50V315" stroke="#1d2d3d" stroke-opacity=".35" stroke-width="3" fill="none"/>
+
+  <g fill="#1d2d3d" transform="translate(470 65) skewX(-10)">
+    <path transform="translate(23 0)" d="M0 130V0H46L100 72L154 0H200V130H158V66L100 128L42 66V130Z"/>
+    <path transform="translate(231 0)" d="M0 0H44L70 82L100 0H140L170 82L196 0H240L192 130H150L120 50L90 130H48Z"/>
+    <path transform="translate(482 0)" d="M0 0H170V34H106V130H64V34H0Z"/>
+  </g>
+
+  <g fill="none" stroke="#1d2d3d" stroke-width="7" stroke-miterlimit="2" transform="translate(470 238) skewX(-10)">
+    <path transform="translate(8 0)" d="M0 3.5H38M19 3.5V44"/>
+    <path transform="translate(77 0)" d="M3.5 44V3.5H26a11.5 11.5 0 0 1 0 23H3.5M24 26.5L38 44"/>
+    <path transform="translate(146 0)" d="M0 44L19 2L38 44M8 31H30"/>
+    <path transform="translate(215 0)" d="M3.5 44V4L34.5 40V0"/>
+    <path transform="translate(284 0)" d="M36 9C33 5 27 3.5 19 3.5C9 3.5 4 7 4 13C4 20 11 21.5 19 22.5C28 23.5 35 25 35 31.5C35 37.5 29 40.5 19 40.5C11 40.5 5 39 2 35"/>
+    <path transform="translate(353 0)" d="M3.5 44V3.5H26a12 12 0 0 1 0 24H3.5"/>
+    <ellipse transform="translate(422 0)" cx="22" cy="22" rx="19" ry="18.5"/>
+    <path transform="translate(497 0)" d="M3.5 44V3.5H26a11.5 11.5 0 0 1 0 23H3.5M24 26.5L38 44"/>
+    <path transform="translate(566 0)" d="M0 3.5H38M19 3.5V44"/>
+  </g>
+</svg>
