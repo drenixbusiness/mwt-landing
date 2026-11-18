@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 370" role="img" aria-label="MWT Transport">
   <defs>
     <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2c4257"/>
-      <stop offset="1" stop-color="#1d2d3d"/>
+      <stop offset="0" stop-color="#3a3d40"/>
+      <stop offset="1" stop-color="#1d1f20"/>
     </linearGradient>
     <linearGradient id="orange" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#416180"/>
-      <stop offset="1" stop-color="#5980a6"/>
+      <stop offset="0" stop-color="#e8650f"/>
+      <stop offset="1" stop-color="#f7931e"/>
     </linearGradient>
   </defs>
 
@@ -17,15 +17,15 @@
     <path fill="url(#steel)" d="M373 198C378 255 335 315 270 338C235 350 200 352 172 348C215 342 255 325 288 298C270 296 250 296 235 297C290 280 345 245 373 198Z"/>
   </g>
 
-  <path d="M420 50V315" stroke="#1d2d3d" stroke-opacity=".35" stroke-width="3" fill="none"/>
+  <path d="M420 50V315" stroke="#1d1f20" stroke-opacity=".35" stroke-width="3" fill="none"/>
 
-  <g fill="#1d2d3d" transform="translate(470 65) skewX(-10)">
+  <g fill="#1d1f20" transform="translate(470 65) skewX(-10)">
     <path transform="translate(23 0)" d="M0 130V0H46L100 72L154 0H200V130H158V66L100 128L42 66V130Z"/>
     <path transform="translate(231 0)" d="M0 0H44L70 82L100 0H140L170 82L196 0H240L192 130H150L120 50L90 130H48Z"/>
     <path transform="translate(482 0)" d="M0 0H170V34H106V130H64V34H0Z"/>
   </g>
 
-  <g fill="none" stroke="#1d2d3d" stroke-width="7" stroke-miterlimit="2" transform="translate(470 238) skewX(-10)">
+  <g fill="none" stroke="#1d1f20" stroke-width="7" stroke-miterlimit="2" transform="translate(470 238) skewX(-10)">
     <path transform="translate(8 0)" d="M0 3.5H38M19 3.5V44"/>
     <path transform="translate(77 0)" d="M3.5 44V3.5H26a11.5 11.5 0 0 1 0 23H3.5M24 26.5L38 44"/>
     <path transform="translate(146 0)" d="M0 44L19 2L38 44M8 31H30"/>

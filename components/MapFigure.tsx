@@ -12,11 +12,11 @@ export const HQ: [number, number] = [-89.76135, 35.414];
 
 const C = {
   bg: "#f2f2f3",
-  accent: "#5980a6",
-  accent700: "#416180",
-  water: "#d6ebff",
-  waterLine: "#a9c8e6",
-  tint: "rgba(89,128,166,0.07)",
+  accent: "#e0600e",
+  accent700: "#a8440a",
+  water: "#dfe2e5",
+  waterLine: "#b9bfc5",
+  tint: "rgba(29,31,32,0.04)",
   ink: "rgba(29,31,32,0.35)",
 };
 
@@ -43,7 +43,7 @@ function blueprint(style: StyleSpecification): StyleSpecification {
       else if (id.includes("_case")) {
         // Road outlines in accent, like an engineering drawing
         const major = /mot|trunk|pri/.test(id);
-        paint["line-color"] = major ? C.accent : "rgba(89,128,166,0.45)";
+        paint["line-color"] = major ? C.accent : "rgba(224,96,14,0.45)";
       } else if (id.includes("_fill")) paint["line-color"] = C.bg;
       else if (id.startsWith("aeroway")) paint["line-color"] = C.ink;
     } else if (l.type === "symbol") {

@@ -55,7 +55,7 @@ export function Positions() {
                 aria-controls="position-card"
                 onClick={() => setPosition(p)}
                 className={`display min-h-12 flex-1 whitespace-nowrap px-5 text-[17px] tracking-[0.06em] transition-colors ${
-                  active ? "bg-accent text-bg" : "text-ink/75 hover:bg-accent-100 hover:text-ink"
+                  active ? "bg-accent text-on-accent" : "text-ink/75 hover:bg-accent-100 hover:text-ink"
                 }`}
               >
                 {POSITION_LABELS[p]}

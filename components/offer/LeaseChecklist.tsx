@@ -92,7 +92,7 @@ export function LeaseChecklist() {
                 <span
                   aria-hidden
                   className={`flex h-6 w-6 items-center justify-center border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${
-                    done[i] ? "border-accent bg-accent text-bg" : "border-ink/40 bg-white"
+                    done[i] ? "border-accent bg-accent text-on-accent" : "border-ink/40 bg-white"
                   }`}
                 >
                   {done[i] && <Check size={16} strokeWidth={2} />}

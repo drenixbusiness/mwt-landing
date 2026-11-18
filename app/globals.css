@@ -3,12 +3,13 @@
 @theme {
   --color-bg: #f2f2f3;
   --color-ink: #1d1f20;
-  --color-accent: #5980a6;
-  --color-accent-100: #eef6ff;
-  --color-accent-200: #d6ebff;
-  --color-accent-600: #597ea3;
-  --color-accent-700: #416180;
-  --color-accent-900: #1d2d3d;
+  --color-accent: #e0600e;
+  --color-accent-100: #fdf0e6;
+  --color-accent-200: #fbd9bf;
+  --color-accent-600: #c9540b;
+  --color-accent-700: #a8440a;
+  --color-accent-900: #26282b;
+  --color-on-accent: #1d1f20;
   --color-divider: rgb(29 31 32 / 0.16);
   --color-muted: rgb(29 31 32 / 0.75);
 
@@ -19,12 +20,13 @@
 :root {
   --bg: #f2f2f3;
   --text: #1d1f20;
-  --accent: #5980a6;
-  --accent-100: #eef6ff;
-  --accent-200: #d6ebff;
-  --accent-600: #597ea3;
-  --accent-700: #416180;
-  --accent-900: #1d2d3d;
+  --accent: #e0600e;
+  --accent-100: #fdf0e6;
+  --accent-200: #fbd9bf;
+  --accent-600: #c9540b;
+  --accent-700: #a8440a;
+  --accent-900: #26282b;
+  --on-accent: #1d1f20;
   --divider: rgb(29 31 32 / 0.16);
   --mark: rgb(29 31 32 / 0.55);
   --nav-h: 72px;
@@ -40,8 +42,8 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    linear-gradient(to right, rgb(89 128 166 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(89 128 166 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(29 31 32 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(29 31 32 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   color: var(--text);
   font-family: var(--font-sans);
@@ -129,6 +131,7 @@ body {
     inset: 0;
     background: var(--accent);
     mix-blend-mode: color;
+    opacity: 0.35;
     pointer-events: none;
   }
 }
@@ -157,13 +160,13 @@ body {
 
 @utility btn-primary {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
 
   &:hover {
-    background: var(--accent-600);
+    background: #f7931e;
   }
   &:active {
-    background: var(--accent-700);
+    background: var(--accent-600);
   }
   & svg {
     transition: transform 0.15s;
@@ -352,8 +355,8 @@ body {
 /* ---------- Blueprint map ---------- */
 .map-grid {
   background-image:
-    linear-gradient(to right, rgb(89 128 166 / 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(89 128 166 / 0.1) 1px, transparent 1px);
+    linear-gradient(to right, rgb(29 31 32 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(29 31 32 / 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -424,7 +427,7 @@ body {
 /* "Use Ctrl + scroll to zoom" overlay */
 .blueprint-map .maplibregl-cooperative-gesture-screen {
   z-index: 4;
-  background: rgb(29 45 61 / 0.75);
+  background: rgb(29 31 32 / 0.75);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 22px;

@@ -132,7 +132,7 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
 
           {status === "done" ? (
             <div className="flex flex-col items-start gap-5 p-[clamp(20px,3vw,40px)] py-16" role="status">
-              <span className="flex h-14 w-14 items-center justify-center bg-accent text-bg">
+              <span className="flex h-14 w-14 items-center justify-center bg-accent text-on-accent">
                 <Check size={30} strokeWidth={1.5} aria-hidden />
               </span>
               <h3 className="display text-[clamp(36px,4vw,52px)]">Application received</h3>

@@ -32,7 +32,7 @@ export function Nav({ applyHref = "/#apply" }: { applyHref?: string }) {
     <header className="sticky top-0 z-50 border-b border-divider bg-bg">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-accent focus:px-4 focus:py-2 focus:text-bg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
         Skip to content
       </a>

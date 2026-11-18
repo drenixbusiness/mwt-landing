@@ -14,7 +14,7 @@ async function font(weight: 600) {
 
 export default async function OpengraphImage() {
   const data = await font(600).catch(() => null);
-  const grid = "rgba(89,128,166,0.12)";
+  const grid = "rgba(29,31,32,0.07)";
 
   return new ImageResponse(
     (
@@ -33,18 +33,18 @@ export default async function OpengraphImage() {
           fontFamily: "Barlow Condensed",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: "#416180", letterSpacing: 3 }}>
-          <div style={{ width: 16, height: 16, background: "#5980a6" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: "#a8440a", letterSpacing: 3 }}>
+          <div style={{ width: 16, height: 16, background: "#e0600e" }} />
           NOW HIRING · CDL-A · USDOT 4041419
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 128, lineHeight: 0.9 }}>
           <span>YOUR MILES.</span>
           <span>YOUR HOME TIME.</span>
-          <span style={{ color: "#5980a6" }}>OUR WORD.</span>
+          <span style={{ color: "#e0600e" }}>OUR WORD.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 32, letterSpacing: 2 }}>
           <span>MWT TRANSPORT LLC</span>
-          <span style={{ color: "#416180" }}>(704) 661-5180</span>
+          <span style={{ color: "#a8440a" }}>(704) 661-5180</span>
         </div>
       </div>
     ),
