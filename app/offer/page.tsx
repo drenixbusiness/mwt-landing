@@ -43,7 +43,7 @@ export default function OfferPage() {
 
   return (
     <PositionProvider initial="owner">
-      <Nav applyHref="#apply" />
+      <Nav />
       <main id="main">
         {/* 01 · Hero */}
         <section aria-labelledby="offer-title" className="wrap pt-[clamp(32px,5vw,64px)]" data-print="hide">
@@ -172,7 +172,7 @@ export default function OfferPage() {
         </div>
       </main>
       <Footer />
-      <MobileBar applyHref="#apply" />
+      <MobileBar />
       <Reveal />
     </PositionProvider>
   );

@@ -4,7 +4,6 @@ import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { Nav } from "@/components/Nav";
 import { PositionProvider } from "@/components/PositionContext";
-import { Reveal } from "@/components/Reveal";
 import { POSITION_LABELS, SITE, type Position } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,12 +25,11 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
   return (
     <PositionProvider initial={initial}>
       <Nav applyHref="#apply" />
-      <main id="main" className="[&>section]:mt-0">
+      <main id="main" className="no-reveal [&>section]:mt-0">
         <ApplyForm kicker="Driver application" />
       </main>
       <Footer />
       <MobileBar applyHref="#apply" />
-      <Reveal />
     </PositionProvider>
   );
 }

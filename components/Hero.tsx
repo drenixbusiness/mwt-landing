@@ -33,7 +33,7 @@ export function Hero() {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-10">
-            <PrimaryLink href="#apply">Start application</PrimaryLink>
+            <PrimaryLink href="/apply">Start application</PrimaryLink>
             <a href={SITE.phoneHref} className="btn btn-ghost">
               <Phone size={20} strokeWidth={1.5} aria-hidden className="text-accent" />
               {SITE.phoneDisplay}

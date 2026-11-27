@@ -13,7 +13,7 @@ const LINKS = [
   { href: "/offer", label: "Owner-op offer" },
 ];
 
-export function Nav({ applyHref = "/#apply" }: { applyHref?: string }) {
+export function Nav({ applyHref = "/apply" }: { applyHref?: string }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

@@ -76,7 +76,7 @@ export function Positions() {
           <p className="max-w-[30rem] text-[18px] text-ink/80">{c.text}</p>
           <div className="mt-auto pt-6">
             <div className="flex flex-wrap items-center gap-3">
-              <PrimaryLink href="#apply">Apply as {c.title.toLowerCase()}</PrimaryLink>
+              <PrimaryLink href={`/apply?position=${position}`}>Apply as {c.title.toLowerCase()}</PrimaryLink>
               {position === "owner" && (
                 <a href="/offer" className="btn btn-secondary">
                   See the full offer

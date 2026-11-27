@@ -229,6 +229,13 @@ body {
     opacity 0.7s ease,
     transform 0.7s ease;
 }
+/* Pages where content must show at once (e.g. /apply) */
+.js .no-reveal [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
