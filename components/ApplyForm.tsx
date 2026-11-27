@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { EXPERIENCE_OPTIONS, POSITION_LABELS, SITE, US_STATES, type Position } from "@/lib/site";
 import { isValidUSPhone } from "@/lib/phone";
-import { CONSENT_VERSION, SMS_CONSENT } from "@/lib/sms";
+import { CONSENT_VERSION, SMS_CONSENT, SMS_CONSENT_TITLE } from "@/lib/sms";
 import { Blueprint } from "./Blueprint";
 import { usePosition } from "./PositionContext";
 import { Select } from "./Select";
@@ -48,19 +48,42 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
   );
 }
 
+const linkCls = "text-accent-700 underline underline-offset-2 hover:text-accent";
+
 /** SMS opt-in checkbox: never pre-checked, never required (TCR / CTIA rule). */
-function ConsentBox({ name, text }: { name: string; text: string }) {
+function SmsConsent() {
   return (
-    <label htmlFor={name} className="flex cursor-pointer items-start gap-3 border border-divider bg-white p-4">
+    <label
+      htmlFor="smsConsent"
+      className="group flex cursor-pointer items-start gap-4 border border-divider bg-white p-5 transition-colors hover:border-accent/60 has-[:checked]:border-accent has-[:checked]:bg-accent/[0.04] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+    >
       <input
-        id={name}
-        name={name}
+        id="smsConsent"
+        name="smsConsent"
         type="checkbox"
         value="yes"
         defaultChecked={false}
+        aria-describedby="smsConsent-text"
         className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--accent)]"
       />
-      <span className="text-[14px] leading-relaxed text-ink/80">{text}</span>
+      <span className="grid gap-2">
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-[15px] font-semibold text-ink">{SMS_CONSENT_TITLE}</span>
+          <span className="kicker border border-divider px-2 py-0.5 !text-[11px] !text-ink/60">Optional</span>
+        </span>
+        <span id="smsConsent-text" className="text-[13px] leading-relaxed text-ink/70">
+          {SMS_CONSENT}{" "}
+          See our{" "}
+          <a href="/terms#sms" target="_blank" className={linkCls}>
+            SMS Terms
+          </a>{" "}
+          and{" "}
+          <a href="/privacy#sms" target="_blank" className={linkCls}>
+            Privacy Policy
+          </a>
+          .
+        </span>
+      </span>
     </label>
   );
 }
@@ -274,22 +297,7 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
                 <FieldError id="state-err" msg={errors.state} />
               </div>
 
-              <fieldset className="grid gap-3">
-                <legend className="kicker mb-2 block !text-ink/80">Text messages (optional)</legend>
-                <ConsentBox name="smsUpdates" text={SMS_CONSENT.updates} />
-                <ConsentBox name="smsMarketing" text={SMS_CONSENT.marketing} />
-                <p className="text-[13px] leading-relaxed text-ink/65">
-                  Checking a box is optional and not required to apply. By checking a box you agree to our{" "}
-                  <a href="/terms#sms" className="text-accent-700 underline underline-offset-2 hover:text-accent">
-                    SMS Terms &amp; Conditions
-                  </a>{" "}
-                  and{" "}
-                  <a href="/privacy#sms" className="text-accent-700 underline underline-offset-2 hover:text-accent">
-                    Privacy Policy
-                  </a>
-                  . Your mobile number and SMS consent are never shared with third parties for marketing purposes.
-                </p>
-              </fieldset>
+              <SmsConsent />
 
               {errors.form && (
                 <p role="alert" className="border border-[#b42318]/40 bg-[#b42318]/5 px-4 py-3 text-[15px] text-[#b42318]">
@@ -317,7 +325,7 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
                 <a href="/privacy" className="text-accent-700 underline underline-offset-2 hover:text-accent">
                   Privacy Policy
                 </a>
-                . Text messages are sent only if you check a box above.
+                . Text messages are sent only if you check the box above.
               </p>
             </form>
           )}

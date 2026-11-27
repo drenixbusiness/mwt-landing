@@ -67,7 +67,7 @@ export default function TermsPage() {
           </li>
           <li>
             <strong>Program description:</strong> text messages to CDL-A drivers and owner-operators who apply
-            with us. There are two kinds, each with its own checkbox:
+            with us. Messages include:
             <ul className="mt-2">
               <li>
                 <strong>Application updates</strong> — application status, interview and orientation scheduling,
@@ -80,8 +80,8 @@ export default function TermsPage() {
             </ul>
           </li>
           <li>
-            <strong>How to opt in:</strong> check one or both of the optional text message boxes on our driver
-            application form. The boxes are never pre-checked and are not required to apply. After you opt in,
+            <strong>How to opt in:</strong> check the optional text message box on our driver application form.
+            The box is never pre-checked and is not required to apply. After you opt in,
             we send one message confirming your subscription.
           </li>
           <li>

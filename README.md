@@ -46,7 +46,7 @@ With no configuration, applications are only printed to the server log. Copy `.e
 
 - **Telegram** — `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Create a bot with @BotFather, add it to your group or message it, then get the chat id from `https://api.telegram.org/bot<TOKEN>/getUpdates`.
 - **Email (Resend)** — `RESEND_API_KEY`, `APPLY_EMAIL_TO` (comma-separated), `APPLY_EMAIL_FROM` (an address on a domain verified in Resend).
-- **Google Sheet / Zapier / Make** — `APPLY_WEBHOOK_URL`. The application is POSTed as JSON: `{ name, phone, email, state, position, experience, smsConsent: { updates, marketing, text, version, pageUrl, ip, userAgent }, source, submittedAt }`. SMS/TCR registration notes: `docs/tcr-campaign.md`. For Google Sheets, deploy an Apps Script web app whose `doPost(e)` appends `JSON.parse(e.postData.contents)` as a row.
+- **Google Sheet / Zapier / Make** — `APPLY_WEBHOOK_URL`. The application is POSTed as JSON: `{ name, phone, email, state, position, experience, smsConsent: { given, text, version, method, pageUrl, ip, userAgent }, source, submittedAt }`. SMS/TCR registration notes: `docs/tcr-campaign.md`. For Google Sheets, deploy an Apps Script web app whose `doPost(e)` appends `JSON.parse(e.postData.contents)` as a row.
 
 If several channels are set, all of them are used; the form shows success when at least one delivery succeeds.
 

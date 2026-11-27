@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <ul>
           <li>Your full name, phone number and (optionally) email address</li>
           <li>Your home state, the position you are interested in and your CDL-A experience</li>
-          <li>Which of the optional text message boxes you checked, if any</li>
+          <li>Whether you checked the optional text message box</li>
           <li>
             For text message consent: the exact consent wording you agreed to, the date and time, the page you
             submitted from, your IP address and browser type, kept as a record of your opt-in
@@ -58,9 +58,9 @@ export default function PrivacyPage() {
 
       <LegalSection n={3} id="sms" title="Text messages (SMS)">
         <p>
-          We send text messages only to people who opt in. You opt in by checking one or both of the optional
-          text message boxes on our driver application form. The boxes are never pre-checked, and you can send
-          the application without checking them. If you text us first at{" "}
+          We send text messages only to people who opt in. You opt in by checking the optional text message box on
+          our driver application form. The box is never pre-checked, and you can send the application without
+          checking it. If you text us first at{" "}
           <a href={SITE.smsHref}>{SITE.phoneDisplay}</a>, we reply only to your message.
         </p>
         <ul>
@@ -68,11 +68,11 @@ export default function PrivacyPage() {
             <strong>Program:</strong> {SITE.smsProgram}, operated by {SITE.name}
           </li>
           <li>
-            <strong>Application updates (first box):</strong> your application status, interview and orientation
-            scheduling, requests for hiring documents, and information about the position you applied for.
+            <strong>Application updates:</strong> your application status, interview and orientation scheduling,
+            requests for hiring documents, and information about the position you applied for.
           </li>
           <li>
-            <strong>Job opportunities (second box):</strong> new driving positions and recruiting promotions from{" "}
+            <strong>Job opportunities:</strong> new driving positions and recruiting promotions from{" "}
             {SITE.name}. We never send messages on behalf of other companies.
           </li>
           <li>

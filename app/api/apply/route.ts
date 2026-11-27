@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isValidUSPhone } from "@/lib/phone";
 import { EXPERIENCE_OPTIONS, POSITION_LABELS, US_STATES, type Position } from "@/lib/site";
-import { CONSENT_VERSION, SMS_CONSENT } from "@/lib/sms";
+import { CONSENT_VERSION, SMS_CONSENT, SMS_CONSENT_LINKS } from "@/lib/sms";
 
 type Application = {
   name: string;
@@ -12,10 +12,9 @@ type Application = {
   experience: string;
   /** Proof of SMS opt-in (TCR / carrier requirement): what was checked, the exact wording, when, where, from what device. */
   smsConsent: {
-    updates: boolean;
-    marketing: boolean;
-    /** Exact consent wording for each box that was checked */
-    text: string[];
+    given: boolean;
+    /** Exact consent wording the applicant agreed to (empty when the box was not checked) */
+    text: string;
     version: string;
     method: "web form checkbox";
     pageUrl: string;
@@ -40,8 +39,7 @@ export async function POST(req: Request) {
   if (clean(body.website)) return NextResponse.json({ ok: true });
 
   const position = clean(body.position) as Position;
-  const smsUpdates = clean(body.smsUpdates) === "yes";
-  const smsMarketing = clean(body.smsMarketing) === "yes";
+  const smsGiven = clean(body.smsConsent) === "yes";
   const app: Application = {
     name: clean(body.name, 120),
     phone: clean(body.phone, 30),
@@ -52,9 +50,8 @@ export async function POST(req: Request) {
       ? clean(body.experience)
       : "Not specified",
     smsConsent: {
-      updates: smsUpdates,
-      marketing: smsMarketing,
-      text: [smsUpdates && SMS_CONSENT.updates, smsMarketing && SMS_CONSENT.marketing].filter(Boolean) as string[],
+      given: smsGiven,
+      text: smsGiven ? `${SMS_CONSENT} ${SMS_CONSENT_LINKS}` : "",
       version: clean(body.consentVersion, 20) || CONSENT_VERSION,
       method: "web form checkbox",
       pageUrl: clean(body.pageUrl, 300),
@@ -109,7 +106,7 @@ function summary(a: Application) {
     `Position: ${a.position}`,
     `CDL-A experience: ${a.experience}`,
     `SMS consent: ${smsLine(a)}`,
-    ...a.smsConsent.text.map((t) => `Consent wording: "${t}"`),
+    ...(a.smsConsent.given ? [`Consent wording: "${a.smsConsent.text}"`] : []),
     `Page: ${a.source} (${a.smsConsent.pageUrl || "—"})`,
     `Device: ${a.smsConsent.userAgent || "—"}`,
     `Submitted: ${a.submittedAt}`,
@@ -118,9 +115,8 @@ function summary(a: Application) {
 
 function smsLine(a: Application) {
   const c = a.smsConsent;
-  if (!c.updates && !c.marketing) return "No — do not text";
-  const kinds = [c.updates && "application updates", c.marketing && "job offers/promotions"].filter(Boolean).join(" + ");
-  return `Yes (${kinds}) — web form checkbox, ${a.submittedAt}, IP ${c.ip || "unknown"}, consent v${c.version}`;
+  if (!c.given) return "No — do not text";
+  return `Yes — web form checkbox, ${a.submittedAt}, IP ${c.ip || "unknown"}, consent v${c.version}`;
 }
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
