@@ -6,16 +6,14 @@ import { SITE } from "./site";
  * opt-in for TCR / carrier review — change CONSENT_VERSION whenever the wording changes.
  * The form renders "SMS Terms" and "Privacy Policy" in SMS_CONSENT_LINKS as links.
  */
-export const CONSENT_VERSION = "2026-11-27b";
+export const CONSENT_VERSION = "2026-11-27c";
 
 export const SMS_CONSENT =
-  `I agree to receive text messages from ${SITE.name} at the phone number provided about my application ` +
-  `(status, interview and orientation scheduling, hiring documents) and about new driving positions and ` +
-  `recruiting promotions. Message frequency varies. Msg & data rates may apply. Reply HELP for help or STOP ` +
-  `to opt out at any time. Consent is not a condition of employment or of applying. Your mobile number is ` +
-  `never shared with third parties for marketing purposes.`;
+  `I agree to receive text messages from ${SITE.name} about my CDL driver application, including application ` +
+  `status updates, interview scheduling and reminders, and orientation and onboarding instructions. ` +
+  `Message frequency may vary. Message and data rates may apply. Reply STOP to opt out or HELP for assistance.`;
 
-export const SMS_CONSENT_LINKS = "See our SMS Terms and Privacy Policy.";
+export const SMS_CONSENT_LINKS = "See our Privacy Policy and SMS Terms.";
 
 /** Auto-replies to configure in RingCentral (see docs/tcr-campaign.md). */
 export const SMS_REPLIES = {

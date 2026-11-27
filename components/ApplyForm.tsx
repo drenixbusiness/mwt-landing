@@ -69,12 +69,12 @@ function SmsConsent() {
       <span id="smsConsent-text" className="text-[13px] leading-relaxed text-ink/75">
         {SMS_CONSENT}{" "}
         See our{" "}
-        <a href="/terms#sms" target="_blank" className={linkCls}>
-          SMS Terms
+        <a href="/privacy" target="_blank" className={linkCls}>
+          Privacy Policy
         </a>{" "}
         and{" "}
-        <a href="/privacy#sms" target="_blank" className={linkCls}>
-          Privacy Policy
+        <a href="/terms#sms" target="_blank" className={linkCls}>
+          SMS Terms
         </a>
         .
       </span>

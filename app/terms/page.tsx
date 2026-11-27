@@ -66,18 +66,10 @@ export default function TermsPage() {
             <strong>Program name:</strong> {SITE.smsProgram}, operated by {SITE.name}.
           </li>
           <li>
-            <strong>Program description:</strong> text messages to CDL-A drivers and owner-operators who apply
-            with us. Messages include:
-            <ul className="mt-2">
-              <li>
-                <strong>Application updates</strong> — application status, interview and orientation scheduling,
-                requests for hiring documents, and details about the position you applied for.
-              </li>
-              <li>
-                <strong>Job opportunities</strong> — new driving positions and recruiting promotions from{" "}
-                {SITE.name}.
-              </li>
-            </ul>
+            <strong>Program description:</strong> text messages to CDL-A drivers and owner-operators about their
+            driver application with {SITE.name}, including application status updates, interview scheduling and
+            reminders, and orientation and onboarding instructions. We do not send marketing or promotional text
+            messages.
           </li>
           <li>
             <strong>How to opt in:</strong> check the optional text message box on our driver application form.

@@ -68,12 +68,10 @@ export default function PrivacyPage() {
             <strong>Program:</strong> {SITE.smsProgram}, operated by {SITE.name}
           </li>
           <li>
-            <strong>Application updates:</strong> your application status, interview and orientation scheduling,
-            requests for hiring documents, and information about the position you applied for.
-          </li>
-          <li>
-            <strong>Job opportunities:</strong> new driving positions and recruiting promotions from{" "}
-            {SITE.name}. We never send messages on behalf of other companies.
+            <strong>Messages you may receive:</strong> messages about your CDL driver application, including
+            application status updates, interview scheduling and reminders, and orientation and onboarding
+            instructions. We do not send marketing or promotional text messages, and we never send messages on
+            behalf of other companies.
           </li>
           <li>
             <strong>Frequency:</strong> message frequency varies, depending on where you are in the hiring
