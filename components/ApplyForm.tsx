@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { EXPERIENCE_OPTIONS, POSITION_LABELS, SITE, US_STATES, type Position } from "@/lib/site";
 import { isValidUSPhone } from "@/lib/phone";
+import { CONSENT_VERSION, SMS_CONSENT } from "@/lib/sms";
 import { Blueprint } from "./Blueprint";
 import { usePosition } from "./PositionContext";
 import { Select } from "./Select";
@@ -47,6 +48,23 @@ function FieldError({ id, msg }: { id: string; msg?: string }) {
   );
 }
 
+/** SMS opt-in checkbox: never pre-checked, never required (TCR / CTIA rule). */
+function ConsentBox({ name, text }: { name: string; text: string }) {
+  return (
+    <label htmlFor={name} className="flex cursor-pointer items-start gap-3 border border-divider bg-white p-4">
+      <input
+        id={name}
+        name={name}
+        type="checkbox"
+        value="yes"
+        defaultChecked={false}
+        className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+      />
+      <span className="text-[14px] leading-relaxed text-ink/80">{text}</span>
+    </label>
+  );
+}
+
 export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
   const { position, setPosition } = usePosition();
   const [phone, setPhone] = useState("");
@@ -78,7 +96,12 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, source: location.pathname }),
+        body: JSON.stringify({
+          ...data,
+          consentVersion: CONSENT_VERSION,
+          source: location.pathname,
+          pageUrl: location.href,
+        }),
       });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
@@ -251,6 +274,23 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
                 <FieldError id="state-err" msg={errors.state} />
               </div>
 
+              <fieldset className="grid gap-3">
+                <legend className="kicker mb-2 block !text-ink/80">Text messages (optional)</legend>
+                <ConsentBox name="smsUpdates" text={SMS_CONSENT.updates} />
+                <ConsentBox name="smsMarketing" text={SMS_CONSENT.marketing} />
+                <p className="text-[13px] leading-relaxed text-ink/65">
+                  Checking a box is optional and not required to apply. By checking a box you agree to our{" "}
+                  <a href="/terms#sms" className="text-accent-700 underline underline-offset-2 hover:text-accent">
+                    SMS Terms &amp; Conditions
+                  </a>{" "}
+                  and{" "}
+                  <a href="/privacy#sms" className="text-accent-700 underline underline-offset-2 hover:text-accent">
+                    Privacy Policy
+                  </a>
+                  . Your mobile number and SMS consent are never shared with third parties for marketing purposes.
+                </p>
+              </fieldset>
+
               {errors.form && (
                 <p role="alert" className="border border-[#b42318]/40 bg-[#b42318]/5 px-4 py-3 text-[15px] text-[#b42318]">
                   {errors.form}
@@ -268,8 +308,8 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
               </Blueprint>
 
               <p className="text-[13px] leading-relaxed text-ink/65">
-                By sending this form you agree to be contacted by an MWT Transport recruiter by phone, text or
-                email about this application, and to our{" "}
+                By sending this form you agree to be contacted by an MWT Transport recruiter by phone or email
+                about this application, and to our{" "}
                 <a href="/terms" className="text-accent-700 underline underline-offset-2 hover:text-accent">
                   Terms &amp; Conditions
                 </a>{" "}
@@ -277,7 +317,7 @@ export function ApplyForm({ kicker = "06 · Apply" }: { kicker?: string }) {
                 <a href="/privacy" className="text-accent-700 underline underline-offset-2 hover:text-accent">
                   Privacy Policy
                 </a>
-                . Message and data rates may apply. Reply STOP to opt out.
+                . Text messages are sent only if you check a box above.
               </p>
             </form>
           )}

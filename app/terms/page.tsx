@@ -13,7 +13,7 @@ export default function TermsPage() {
     <LegalPage
       title="Terms & conditions"
       sheet="Sheet L-02"
-      updated="October 2, 2026"
+      updated="November 27, 2026"
       intro={
         <p>
           These terms govern your use of this website, operated by MWT Transport LLC (&quot;MWT&quot;,
@@ -55,12 +55,63 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection n={5} title="Consent to contact">
+      <LegalSection n={5} id="sms" title="Contact and SMS messaging terms">
         <p>
           By submitting the application form, you agree that MWT may contact you about your application by phone
-          call, text message or email at the contact details you provide. Message and data rates may apply.
-          Reply <strong>STOP</strong> to opt out of text messages at any time. Consent is not a condition of
-          employment.
+          call or email at the contact details you provide. Text messages are sent only if you separately opt in,
+          as described below.
+        </p>
+        <ul>
+          <li>
+            <strong>Program name:</strong> {SITE.smsProgram}, operated by {SITE.name}.
+          </li>
+          <li>
+            <strong>Program description:</strong> text messages to CDL-A drivers and owner-operators who apply
+            with us. There are two kinds, each with its own checkbox:
+            <ul className="mt-2">
+              <li>
+                <strong>Application updates</strong> — application status, interview and orientation scheduling,
+                requests for hiring documents, and details about the position you applied for.
+              </li>
+              <li>
+                <strong>Job opportunities</strong> — new driving positions and recruiting promotions from{" "}
+                {SITE.name}.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>How to opt in:</strong> check one or both of the optional text message boxes on our driver
+            application form. The boxes are never pre-checked and are not required to apply. After you opt in,
+            we send one message confirming your subscription.
+          </li>
+          <li>
+            <strong>Message frequency:</strong> varies, depending on where you are in the hiring process.
+          </li>
+          <li>
+            <strong>Message and data rates may apply.</strong> Check your mobile plan for details.
+          </li>
+          <li>
+            <strong>Opt out:</strong> you can cancel the SMS service at any time. Just reply{" "}
+            <strong>STOP</strong> to any message (STOPALL, UNSUBSCRIBE, CANCEL, END and QUIT also work). We will
+            send one final message confirming that you are unsubscribed, and after that you will no longer
+            receive text messages from us. To join again, reply <strong>START</strong> or sign up again on our
+            form. You can also opt out by calling <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
+          </li>
+          <li>
+            <strong>Help:</strong> if you have trouble with the messaging program, reply <strong>HELP</strong> to
+            any message for more assistance, or call <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
+          </li>
+          <li>Consent to receive text messages is not a condition of employment, of a lease, or of applying.</li>
+          <li>Carriers are not liable for delayed or undelivered messages.</li>
+          <li>
+            By opting in you confirm that you are the account holder of the mobile number you provided, or have
+            the account holder&apos;s permission, and that you are at least 18 years old.
+          </li>
+        </ul>
+        <p>
+          No mobile information will be shared with third parties/affiliates for marketing/promotional purposes.
+          Text messaging originator opt-in data and consent will not be shared with any third parties. If you
+          have any questions regarding privacy, please read our <a href="/privacy#sms">Privacy Policy</a>.
         </p>
       </LegalSection>
 

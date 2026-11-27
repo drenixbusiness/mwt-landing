@@ -43,9 +43,19 @@ export function LegalPage({
   );
 }
 
-export function LegalSection({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+export function LegalSection({
+  n,
+  title,
+  id,
+  children,
+}: {
+  n: number;
+  title: string;
+  id?: string;
+  children: ReactNode;
+}) {
   return (
-    <li className="border-t border-divider pt-8 mt-8 first:mt-6">
+    <li id={id} className="border-t border-divider pt-8 mt-8 first:mt-6">
       <h2 className="flex items-baseline gap-4">
         <span className="kicker w-8 shrink-0">{String(n).padStart(2, "0")}</span>
         <span className="display text-[clamp(26px,2.6vw,34px)]">{title}</span>

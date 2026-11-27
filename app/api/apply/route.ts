@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isValidUSPhone } from "@/lib/phone";
 import { EXPERIENCE_OPTIONS, POSITION_LABELS, US_STATES, type Position } from "@/lib/site";
+import { CONSENT_VERSION, SMS_CONSENT } from "@/lib/sms";
 
 type Application = {
   name: string;
@@ -9,6 +10,18 @@ type Application = {
   state: string;
   position: string;
   experience: string;
+  /** Proof of SMS opt-in (TCR / carrier requirement): what was checked, the exact wording, when, where, from what device. */
+  smsConsent: {
+    updates: boolean;
+    marketing: boolean;
+    /** Exact consent wording for each box that was checked */
+    text: string[];
+    version: string;
+    method: "web form checkbox";
+    pageUrl: string;
+    ip: string;
+    userAgent: string;
+  };
   source: string;
   submittedAt: string;
 };
@@ -27,6 +40,8 @@ export async function POST(req: Request) {
   if (clean(body.website)) return NextResponse.json({ ok: true });
 
   const position = clean(body.position) as Position;
+  const smsUpdates = clean(body.smsUpdates) === "yes";
+  const smsMarketing = clean(body.smsMarketing) === "yes";
   const app: Application = {
     name: clean(body.name, 120),
     phone: clean(body.phone, 30),
@@ -36,6 +51,16 @@ export async function POST(req: Request) {
     experience: (EXPERIENCE_OPTIONS as readonly string[]).includes(clean(body.experience))
       ? clean(body.experience)
       : "Not specified",
+    smsConsent: {
+      updates: smsUpdates,
+      marketing: smsMarketing,
+      text: [smsUpdates && SMS_CONSENT.updates, smsMarketing && SMS_CONSENT.marketing].filter(Boolean) as string[],
+      version: clean(body.consentVersion, 20) || CONSENT_VERSION,
+      method: "web form checkbox",
+      pageUrl: clean(body.pageUrl, 300),
+      ip: (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "").trim(),
+      userAgent: (req.headers.get("user-agent") ?? "").slice(0, 300),
+    },
     source: clean(body.source, 40) === "/offer" ? "Owner-operator offer page" : "Main page",
     submittedAt: new Date().toISOString(),
   };
@@ -83,9 +108,19 @@ function summary(a: Application) {
     `Home state: ${a.state}`,
     `Position: ${a.position}`,
     `CDL-A experience: ${a.experience}`,
-    `Page: ${a.source}`,
+    `SMS consent: ${smsLine(a)}`,
+    ...a.smsConsent.text.map((t) => `Consent wording: "${t}"`),
+    `Page: ${a.source} (${a.smsConsent.pageUrl || "—"})`,
+    `Device: ${a.smsConsent.userAgent || "—"}`,
     `Submitted: ${a.submittedAt}`,
   ].join("\n");
+}
+
+function smsLine(a: Application) {
+  const c = a.smsConsent;
+  if (!c.updates && !c.marketing) return "No — do not text";
+  const kinds = [c.updates && "application updates", c.marketing && "job offers/promotions"].filter(Boolean).join(" + ");
+  return `Yes (${kinds}) — web form checkbox, ${a.submittedAt}, IP ${c.ip || "unknown"}, consent v${c.version}`;
 }
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -106,6 +141,7 @@ function telegramText(a: Application) {
     `📍 <b>Home state:</b> ${esc(a.state)}`,
     `🪪 <b>Position:</b> ${esc(a.position)}`,
     `🛣 <b>CDL-A experience:</b> ${esc(a.experience)}`,
+    `💬 <b>SMS consent:</b> ${esc(smsLine(a))}`,
     "",
     `<i>${esc(a.source)} · ${time} CT</i>`,
   ].join("\n");

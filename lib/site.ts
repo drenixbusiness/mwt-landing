@@ -3,6 +3,8 @@ export const SITE = {
   usdot: "4041419",
   phoneDisplay: "(704) 661-5180",
   phoneHref: "tel:+17046615180",
+  smsHref: "sms:+17046615180",
+  smsProgram: "MWT Transport Driver Recruiting",
   address: "69 Buck Trail Ln, Atoka, TN 38004",
   mailingAddress: "69 Buck Trail Ln, Atoka, TN 38004-2507",
   saferUrl: "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
