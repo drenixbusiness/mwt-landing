@@ -8,8 +8,6 @@ import { SITE } from "./site";
  */
 export const CONSENT_VERSION = "2026-11-27b";
 
-export const SMS_CONSENT_TITLE = "Yes, text me about my application and job openings";
-
 export const SMS_CONSENT =
   `I agree to receive text messages from ${SITE.name} at the phone number provided about my application ` +
   `(status, interview and orientation scheduling, hiring documents) and about new driving positions and ` +

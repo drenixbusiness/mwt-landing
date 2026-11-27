@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { EXPERIENCE_OPTIONS, POSITION_LABELS, SITE, US_STATES, type Position } from "@/lib/site";
 import { isValidUSPhone } from "@/lib/phone";
-import { CONSENT_VERSION, SMS_CONSENT, SMS_CONSENT_TITLE } from "@/lib/sms";
+import { CONSENT_VERSION, SMS_CONSENT } from "@/lib/sms";
 import { Blueprint } from "./Blueprint";
 import { usePosition } from "./PositionContext";
 import { Select } from "./Select";
@@ -66,23 +66,17 @@ function SmsConsent() {
         aria-describedby="smsConsent-text"
         className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--accent)]"
       />
-      <span className="grid gap-2">
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-[15px] font-semibold text-ink">{SMS_CONSENT_TITLE}</span>
-          <span className="kicker border border-divider px-2 py-0.5 !text-[11px] !text-ink/60">Optional</span>
-        </span>
-        <span id="smsConsent-text" className="text-[13px] leading-relaxed text-ink/70">
-          {SMS_CONSENT}{" "}
-          See our{" "}
-          <a href="/terms#sms" target="_blank" className={linkCls}>
-            SMS Terms
-          </a>{" "}
-          and{" "}
-          <a href="/privacy#sms" target="_blank" className={linkCls}>
-            Privacy Policy
-          </a>
-          .
-        </span>
+      <span id="smsConsent-text" className="text-[13px] leading-relaxed text-ink/75">
+        {SMS_CONSENT}{" "}
+        See our{" "}
+        <a href="/terms#sms" target="_blank" className={linkCls}>
+          SMS Terms
+        </a>{" "}
+        and{" "}
+        <a href="/privacy#sms" target="_blank" className={linkCls}>
+          Privacy Policy
+        </a>
+        .
       </span>
     </label>
   );

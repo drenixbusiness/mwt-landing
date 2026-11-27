@@ -22,8 +22,8 @@ when the campaign is submitted — reviewers open the form, `/privacy` and `/ter
 
 ### Call to action / message flow (opt-in description)
 > Drivers opt in on our website application form at https://YOUR-DOMAIN/#apply (also https://YOUR-DOMAIN/offer#apply).
-> The form has one optional, unchecked SMS consent checkbox labeled "Yes, text me about my application and job
-> openings". Its text names the brand (MWT Transport LLC), the message types (application updates and job
+> The form has one optional, unchecked SMS consent checkbox. Its text names the brand (MWT Transport LLC), the
+> message types (application updates and job
 > opportunities/promotions), "Message frequency varies", "Msg & data rates may apply", HELP and STOP
 > instructions, states that consent is not a condition of employment, and links to our SMS Terms
 > (https://YOUR-DOMAIN/terms#sms) and Privacy Policy (https://YOUR-DOMAIN/privacy#sms). The application can be
