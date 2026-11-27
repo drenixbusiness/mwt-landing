@@ -31,6 +31,7 @@ npm start
 | `components/` | `Nav`, `Hero`, `CompanyRecord`, `Positions`, `Benefits`, `HiringRoute`, `FAQ`, `ApplyForm`, `Footer`, `Blueprint`, `MobileBar` |
 | `app/offer/page.tsx` | Owner-operator offer page (`/offer`): calculator, carrier comparison, lease-on checklist |
 | `lib/offer.ts` | **Offer numbers** — dispatch %, weekly fixed costs, gross/RPM ranges. Replace the sample figures with real terms |
+| `app/apply/page.tsx` | Standalone application page (`/apply`, form only; `?position=company` preselects) |
 | `app/privacy`, `app/terms` | Privacy Policy and Terms & Conditions |
 | `lib/site.ts` | Phone, address, USDOT — edit contact details here |
 | `public/mwt-logo.svg` | Header logo |

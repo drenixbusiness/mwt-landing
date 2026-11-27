@@ -25,6 +25,8 @@ type Application = {
   submittedAt: string;
 };
 
+const SOURCES: Record<string, string> = { "/offer": "Owner-operator offer page", "/apply": "Apply page" };
+
 const clean = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
@@ -58,7 +60,7 @@ export async function POST(req: Request) {
       ip: (req.headers.get("x-forwarded-for")?.split(",")[0] ?? req.headers.get("x-real-ip") ?? "").trim(),
       userAgent: (req.headers.get("user-agent") ?? "").slice(0, 300),
     },
-    source: clean(body.source, 40) === "/offer" ? "Owner-operator offer page" : "Main page",
+    source: SOURCES[clean(body.source, 40)] ?? "Main page",
     submittedAt: new Date().toISOString(),
   };
 

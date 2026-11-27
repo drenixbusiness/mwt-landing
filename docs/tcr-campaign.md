@@ -19,7 +19,8 @@ when the campaign is submitted — reviewers open the form, `/privacy` and `/ter
   > scheduling and reminders, and orientation and onboarding instructions. No marketing messages are sent.
 
 ### Call to action / message flow (opt-in description)
-> Drivers opt in on our website application form at https://YOUR-DOMAIN/#apply (also https://YOUR-DOMAIN/offer#apply).
+> Drivers opt in on our website application form at https://YOUR-DOMAIN/apply (the same form is also at
+> https://YOUR-DOMAIN/#apply and https://YOUR-DOMAIN/offer#apply).
 > The form has one optional, unchecked SMS consent checkbox with this text: "I agree to receive text messages
 > from MWT Transport LLC about my CDL driver application, including application status updates, interview
 > scheduling and reminders, and orientation and onboarding instructions. Message frequency may vary. Message
